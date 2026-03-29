@@ -3,73 +3,1070 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Calishine</title>
+  <title>Cali Shine &mdash; Accelerated Aging Technology for Spirits</title>
+  <meta name="description" content="Cali Shine uses ultrasonic and acoustic aging technology to produce barrel-aged quality spirits in days, not years. B2B solutions for craft distilleries and contract manufacturers.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --amber: #c8860a;
+      --amber-light: #f5b931;
+      --amber-pale: #fdf0d0;
+      --oak: #5c3a1e;
+      --oak-light: #8b5e3c;
+      --dark: #0c0a06;
+      --dark2: #14100a;
+      --dark3: #1e1710;
+      --text: #f2ead8;
+      --muted: rgba(242,234,216,0.55);
+      --border: rgba(200,134,10,0.15);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
     body {
-      background: linear-gradient(135deg, #1a0a00 0%, #3a1500 100%);
+      background: var(--dark);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.25rem 3rem;
+      background: rgba(12,10,6,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--amber-light);
+    }
+
+    .nav-logo span {
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber-light); }
+
+    .nav-cta {
+      background: var(--amber);
+      color: var(--dark) !important;
+      padding: 0.55rem 1.5rem;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: var(--amber-light) !important; }
+
+    /* ── HERO ── */
+    .hero {
       min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 4rem;
+      padding: 9rem 5rem 6rem;
+      position: relative;
+      overflow: hidden;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    /* amber glow from right */
+    .hero::before {
+      content: '';
+      position: fixed;
+      top: 0; right: 0;
+      width: 50vw; height: 100vh;
+      background: radial-gradient(ellipse at 80% 40%, rgba(200,134,10,0.08) 0%, transparent 65%);
+      pointer-events: none;
+    }
+
+    .hero-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      margin-bottom: 1.5rem;
+      color: var(--text);
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--amber-light);
+    }
+
+    .hero-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      line-height: 1.75;
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: var(--dark);
+      box-shadow: 0 0 24px rgba(200,134,10,0.3);
+    }
+    .btn-amber:hover {
+      background: var(--amber-light);
+      box-shadow: 0 0 40px rgba(245,185,49,0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--amber);
+      border: 1px solid rgba(200,134,10,0.4);
+    }
+    .btn-outline:hover {
+      border-color: var(--amber-light);
+      color: var(--amber-light);
+      background: rgba(200,134,10,0.06);
+    }
+
+    /* CSS Ultrasonic Barrel visualization */
+    .hero-visual {
       display: flex;
       align-items: center;
       justify-content: center;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      color: #fff;
-      overflow: hidden;
+      position: relative;
     }
-    .container {
+
+    .barrel-wrap {
+      position: relative;
+      width: 220px;
+    }
+
+    .barrel {
+      width: 180px;
+      height: 240px;
+      background: linear-gradient(135deg, #5c3a1e 0%, #8b5e3c 30%, #6b4520 60%, #3d2210 100%);
+      border-radius: 30px / 50px;
+      margin: 0 auto;
+      position: relative;
+      box-shadow:
+        inset 4px 0 12px rgba(0,0,0,0.4),
+        inset -4px 0 12px rgba(0,0,0,0.4),
+        0 8px 40px rgba(0,0,0,0.6),
+        0 0 60px rgba(200,134,10,0.12);
+    }
+
+    /* barrel hoops */
+    .barrel::before, .barrel::after {
+      content: '';
+      position: absolute;
+      left: -6px; right: -6px;
+      height: 18px;
+      background: linear-gradient(90deg, #3d3020, #706040, #3d3020);
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+    .barrel::before { top: 30px; }
+    .barrel::after { bottom: 30px; }
+
+    .barrel-mid-hoop {
+      position: absolute;
+      left: -6px; right: -6px;
+      height: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: linear-gradient(90deg, #3d3020, #706040, #3d3020);
+      border-radius: 4px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.5);
+    }
+
+    /* liquid glow inside barrel */
+    .barrel-glow {
+      position: absolute;
+      bottom: 20px;
+      left: 20px; right: 20px;
+      height: 100px;
+      background: radial-gradient(ellipse at center, rgba(200,134,10,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      animation: barrelGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes barrelGlow {
+      0%, 100% { opacity: 0.5; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* ultrasonic waves */
+    .wave {
+      position: absolute;
+      border: 1px solid rgba(200,134,10,0.3);
+      border-radius: 50%;
+      animation: wavePulse 2.5s ease-out infinite;
+    }
+
+    .wave:nth-child(1) { width: 240px; height: 240px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 0s; }
+    .wave:nth-child(2) { width: 300px; height: 300px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 0.5s; }
+    .wave:nth-child(3) { width: 360px; height: 360px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 1s; }
+
+    @keyframes wavePulse {
+      0% { opacity: 0.6; transform: translate(-50%,-50%) scale(0.8); }
+      100% { opacity: 0; transform: translate(-50%,-50%) scale(1.4); }
+    }
+
+    .barrel-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%,-50%);
       text-align: center;
-      padding: 2rem;
-      max-width: 600px;
+      z-index: 2;
     }
-    .emoji {
-      font-size: 5rem;
+
+    .barrel-label .year {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      color: rgba(245,185,49,0.7);
       display: block;
-      margin-bottom: 1.5rem;
-      animation: float 3s ease-in-out infinite;
     }
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
+
+    .barrel-label .proof {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--amber-light);
+      display: block;
+      line-height: 1;
     }
-    h1 {
-      font-size: 2.5rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffb300;
+
+    /* time badge */
+    .time-badge {
+      position: absolute;
+      top: -20px;
+      right: -20px;
+      background: var(--amber);
+      color: var(--dark);
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Space Mono', monospace;
+      box-shadow: 0 0 30px rgba(200,134,10,0.5);
+    }
+
+    .time-badge .num {
+      font-size: 1.4rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .time-badge .unit {
+      font-size: 0.55rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.8;
+    }
+
+    /* ── DIVIDER ── */
+    .amber-rule {
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200,134,10,0.3), transparent);
+    }
+
+    /* ── STATS ── */
+    .stats-band {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3rem 3rem;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: var(--amber-light);
+      line-height: 1;
+      margin-bottom: 0.4rem;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── SECTION ── */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 6rem 3rem;
+    }
+
+    .section-eyebrow {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
       margin-bottom: 0.75rem;
     }
-    .tagline {
-      font-size: 1.2rem;
-      opacity: 0.7;
-      margin-bottom: 1.5rem;
-      font-style: italic;
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 1rem;
+      color: var(--text);
     }
-    .body {
+
+    .section-title em { font-style: italic; color: var(--amber-light); }
+
+    .section-body {
       font-size: 1rem;
-      opacity: 0.55;
+      color: var(--muted);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+      margin-top: 3rem;
+    }
+
+    .steps { display: flex; flex-direction: column; gap: 2rem; }
+
+    .step {
+      display: flex;
+      gap: 1.5rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--amber);
+      opacity: 0.4;
+      line-height: 1;
+      min-width: 2.5rem;
+    }
+
+    .step h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.02em;
+    }
+
+    .step p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    /* science diagram */
+    .science-box {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      padding: 2.5rem;
+    }
+
+    .science-box h4 {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      color: var(--amber);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .comparison-table { width: 100%; border-collapse: collapse; }
+
+    .comparison-table th {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+      padding: 0.5rem 0;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comparison-table td {
+      padding: 0.75rem 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-bottom: 1px solid rgba(200,134,10,0.06);
+    }
+
+    .comparison-table td:first-child { color: var(--text); font-weight: 500; }
+    .comparison-table .win { color: var(--amber-light); font-weight: 600; }
+
+    /* ── USE CASES ── */
+    .use-cases-band {
+      background: var(--dark2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .use-cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .use-card {
+      border: 1px solid var(--border);
+      padding: 2rem;
+      background: rgba(200,134,10,0.03);
+      transition: border-color 0.3s, background 0.3s;
+    }
+    .use-card:hover {
+      border-color: rgba(200,134,10,0.35);
+      background: rgba(200,134,10,0.06);
+    }
+
+    .use-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+    .use-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.5rem;
+    }
+
+    .use-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .use-card-tag {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      text-transform: uppercase;
+      border: 1px solid rgba(200,134,10,0.2);
+      padding: 0.2rem 0.6rem;
+      display: inline-block;
+    }
+
+    /* ── MARKET ── */
+    .market-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+      margin-top: 3rem;
+    }
+
+    .market-points { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .market-point {
+      border-left: 2px solid rgba(200,134,10,0.3);
+      padding-left: 1.25rem;
+    }
+
+    .market-point h4 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+    }
+
+    .market-point p {
+      font-size: 0.85rem;
+      color: var(--muted);
       line-height: 1.6;
     }
-    .dot {
-      width: 8px; height: 8px;
-      background: #ffb300;
-      border-radius: 50%;
-      display: inline-block;
-      margin: 2rem auto 0;
-      animation: pulse 2s ease-in-out infinite;
+
+    .quote-card {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      padding: 2rem;
     }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.3; transform: scale(0.6); }
+
+    .quote-card blockquote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--text);
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .quote-card cite {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-style: normal;
+    }
+
+    /* ── PHASES ── */
+    .phases-section {
+      background: var(--dark3);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .phases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+      margin-top: 3rem;
+      background: var(--border);
+    }
+
+    .phase-card {
+      background: var(--dark2);
+      padding: 2.5rem 2rem;
+    }
+
+    .phase-num {
+      font-family: 'Space Mono', monospace;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .phase-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+
+    .phase-card p {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 1rem;
+    }
+
+    .phase-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .phase-card li {
+      font-size: 0.8rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .phase-card li::before {
+      content: '&#x2014;';
+      position: absolute;
+      left: 0;
+      color: var(--amber);
+      opacity: 0.5;
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      text-align: center;
+      padding: 7rem 2rem;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      margin-bottom: 1.25rem;
+      line-height: 1.1;
+    }
+
+    .cta-section h2 em { font-style: italic; color: var(--amber-light); }
+
+    .cta-section p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark);
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--amber-light);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(242,234,216,0.3);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--amber); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1000px) {
+      .hero { grid-template-columns: 1fr; padding: 8rem 2rem 4rem; gap: 3rem; }
+      .hero-visual { order: -1; }
+      .how-grid, .market-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .use-cases-grid, .phases-grid { grid-template-columns: 1fr; }
+      .phases-grid { background: transparent; gap: 1rem; }
+      .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 0.9rem 1.25rem; }
+      .nav-links { gap: 1.25rem; }
+      .nav-links li:not(:last-child) { display: none; }
+      .section { padding: 4rem 1.25rem; }
+      footer { flex-direction: column; align-items: flex-start; }
+      .stats-inner { grid-template-columns: 1fr 1fr; padding: 2rem 1.25rem; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <span class="emoji">☀️</span>
-    <h1>Calishine</h1>
-    <p class="tagline">Perpetual golden hour.</p>
-    <p class="body">California vibes. Wherever you are.</p>
-    <div class="dot"></div>
+
+  <!-- NAV -->
+  <nav>
+    <span class="nav-logo">Cali <span>Shine</span></span>
+    <ul class="nav-links">
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#market">Market</a></li>
+      <li><a href="#phases">Phases</a></li>
+      <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <div style="background:var(--dark); position:relative; z-index:1;">
+    <div class="hero">
+      <div class="hero-content">
+        <p class="hero-eyebrow">Accelerated Aging Technology &mdash; B2B Spirits</p>
+        <h1>Age spirits in <em>days,</em><br>not years.</h1>
+        <p class="hero-sub">
+          Cali Shine uses ultrasonic and acoustic micro-cavitation to replicate years of barrel aging in a fraction of the time &mdash; delivering aged-quality whiskey, bourbon, rum, and tequila for craft distilleries and contract manufacturers at a price that actually works.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-amber">Request a Sample</a>
+          <a href="#how" class="btn btn-outline">See the Science</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="barrel-wrap">
+          <div class="wave"></div>
+          <div class="wave"></div>
+          <div class="wave"></div>
+          <div class="barrel">
+            <div class="barrel-mid-hoop"></div>
+            <div class="barrel-glow"></div>
+            <div class="barrel-label">
+              <span class="year">Cali Shine</span>
+              <span class="proof">100&#176;</span>
+              <span class="year">Accelerated</span>
+            </div>
+          </div>
+          <div class="time-badge">
+            <span class="num">72</span>
+            <span class="unit">hours</span>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- STATS -->
+  <div class="stats-band">
+    <div class="stats-inner">
+      <div>
+        <div class="stat-num">5&ndash;7yr</div>
+        <div class="stat-label">Equivalent barrel aging profile</div>
+      </div>
+      <div>
+        <div class="stat-num">72hr</div>
+        <div class="stat-label">Typical processing time</div>
+      </div>
+      <div>
+        <div class="stat-num">B2B</div>
+        <div class="stat-label">Contract manufacturer focus</div>
+      </div>
+      <div>
+        <div class="stat-num">All</div>
+        <div class="stat-label">Whiskey, rum, tequila, scotch &amp; more</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how">
+    <div class="section">
+      <p class="section-eyebrow">The Technology</p>
+      <h2 class="section-title">Acoustic aging.<br><em>Real chemistry.</em></h2>
+      <p class="section-body">
+        Traditional barrel aging works because repeated cycles of temperature and pressure force spirit in and out of wood, triggering esterification, oxidation, and lignin breakdown. We replicate those conditions at high speed using ultrasonic micro-cavitation &mdash; millions of microscopic pressure events per second.
+      </p>
+
+      <div class="how-grid">
+        <div class="steps">
+          <div class="step">
+            <span class="step-num">1</span>
+            <div>
+              <h3>Neutral spirit or white dog input</h3>
+              <p>Any neutral grain spirit at 190 proof, white whiskey, unaged rum, or tequila blanco goes into the Cali Shine system alongside charred oak chips or spirals.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">2</span>
+            <div>
+              <h3>Ultrasonic micro-cavitation</h3>
+              <p>High-frequency acoustic waves create millions of tiny pressure events that drive spirit deep into oak cells, extracting vanillin, tannins, and lignins at accelerated rate.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">3</span>
+            <div>
+              <h3>Controlled oxidation &amp; esterification</h3>
+              <p>The acoustic energy also accelerates the chemical reactions responsible for smoothness &mdash; ester formation, aldehyde reduction, and alcohol-water integration.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">4</span>
+            <div>
+              <h3>Filter, proof, and bottle</h3>
+              <p>Output is proofed to target ABV, filtered through the same post-production steps as conventional aged spirits, and ready to blend, bottle, or white-label.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="science-box">
+          <h4>Cali Shine vs. Traditional Aging</h4>
+          <table class="comparison-table">
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>Traditional</th>
+                <th>Cali Shine</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Time to market</td>
+                <td>2&ndash;12 years</td>
+                <td class="win">48&ndash;72 hours</td>
+              </tr>
+              <tr>
+                <td>Capital tied up</td>
+                <td>$10&ndash;20M/warehouse</td>
+                <td class="win">COGS only</td>
+              </tr>
+              <tr>
+                <td>Spirits supported</td>
+                <td>Barrel-limited</td>
+                <td class="win">All aged spirits</td>
+              </tr>
+              <tr>
+                <td>Aging profile control</td>
+                <td>Batch variance</td>
+                <td class="win">Repeatable parameters</td>
+              </tr>
+              <tr>
+                <td>Well/rail pricing</td>
+                <td>Difficult</td>
+                <td class="win">Feasible at scale</td>
+              </tr>
+              <tr>
+                <td>Inventory risk</td>
+                <td>High (years)</td>
+                <td class="win">Near-zero</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- USE CASES -->
+  <div id="usecases" class="use-cases-band">
+    <div class="section">
+      <p class="section-eyebrow">Who It&rsquo;s For</p>
+      <h2 class="section-title">The spirits industry<br><em>has a cost problem.</em></h2>
+      <p class="section-body">
+        Every distillery needs aged product. Almost none can afford to wait for it. Cali Shine is the solution for those operating in the real world.
+      </p>
+
+      <div class="use-cases-grid">
+        <div class="use-card">
+          <div class="use-card-icon">&#127822;</div>
+          <h3>Contract Manufacturers</h3>
+          <p>Ultrapure and other contract manufacturers source aged bourbon for their clients. Cali Shine offers a faster, cheaper alternative to buying barrels on the open market. White-label aged product on demand.</p>
+          <span class="use-card-tag">Primary Market</span>
+        </div>
+
+        <div class="use-card">
+          <div class="use-card-icon">&#127807;</div>
+          <h3>Craft Distilleries</h3>
+          <p>Distilleries like Belle Isle sit on capacity but can&rsquo;t make aged bourbon that hits well/rail pricing. Cali Shine makes it possible to produce a $18 1L comparable to Evan Williams Black at real margins.</p>
+          <span class="use-card-tag">B2B Direct</span>
+        </div>
+
+        <div class="use-card">
+          <div class="use-card-icon">&#127867;</div>
+          <h3>Well &amp; Rail Programs</h3>
+          <p>Restaurants and bars need quality well alcohol at economics that protect margins. An accelerated-aged bourbon or rum that tastes good at $8&ndash;10 retail is the product every venue buyer wants.</p>
+          <span class="use-card-tag">Volume Play</span>
+        </div>
+
+        <div class="use-card">
+          <div class="use-card-icon">&#127774;</div>
+          <h3>Tequila &amp; Mezcal Brands</h3>
+          <p>A&ntilde;ejo and extra a&ntilde;ejo tequila requires 1&ndash;3 years of barrel aging. With tequila still in growth while the market consolidates, fast-aged product at the right price point is a real differentiator.</p>
+          <span class="use-card-tag">Emerging Category</span>
+        </div>
+
+        <div class="use-card">
+          <div class="use-card-icon">&#9881;</div>
+          <h3>Botanical &amp; Infused Spirits</h3>
+          <p>Beyond aging: ultrasonic cavitation dramatically accelerates botanical extraction and infusion. Gin baskets, honey habanero infusions, and cold brew spirits that would take days can process in hours.</p>
+          <span class="use-card-tag">Infusion Accelerant</span>
+        </div>
+
+        <div class="use-card">
+          <div class="use-card-icon">&#127882;</div>
+          <h3>Limited &amp; Artist Series</h3>
+          <p>Artist and collector-edition runs demand unique aged profiles on short timelines. Cali Shine enables distilleries to produce limited series with genuine complexity without acquiring barrels a decade in advance.</p>
+          <span class="use-card-tag">Premium Tier</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARKET -->
+  <section id="market">
+    <div class="section">
+      <p class="section-eyebrow">Market Opportunity</p>
+      <h2 class="section-title">The industry buys aged.<br><em>We sell it faster.</em></h2>
+
+      <div class="market-grid">
+        <div class="market-points">
+          <div class="market-point">
+            <h4>Most distilleries already outsource aging</h4>
+            <p>When you peek behind the curtain, most of the craft spirits industry buys aged product on the open market rather than waiting years. Cali Shine competes with buying barrels &mdash; not with tradition.</p>
+          </div>
+          <div class="market-point">
+            <h4>5&ndash;10 contract manufacturers move the needle</h4>
+            <p>A handful of large contract manufacturers supply a majority of the industry. Getting Cali Shine into one contract manufacturer&rsquo;s process reaches dozens of brands in a single deal.</p>
+          </div>
+          <div class="market-point">
+            <h4>Contraction creates the opening</h4>
+            <p>Spirits market contraction and well/rail consolidation means buyers are more price-sensitive than ever. Products with aged flavor profiles at well pricing win right now.</p>
+          </div>
+          <div class="market-point">
+            <h4>Acquisition potential: ultrapure model</h4>
+            <p>The natural acquirer is a contract manufacturer looking to add differentiated technology. Ultrapure has listed accelerated-aged bourbon. The space is early but validated.</p>
+          </div>
+        </div>
+
+        <div>
+          <div class="quote-card">
+            <blockquote>&ldquo;If you could give us a product that age-accelerates neutral grain spirit &mdash; chips and spirals &mdash; and make it taste comparable to 5-year bourbon at a price that works for well and rail? That&rsquo;s several millions for Belle Isle in a few months.&rdquo;</blockquote>
+            <cite>Vince, CEO &mdash; Belle Isle Moonshine / Capital Rail</cite>
+          </div>
+
+          <div class="quote-card" style="margin-top:1rem;">
+            <blockquote>&ldquo;We buy bourbon in barrels rather than waiting. Most people do. Aging takes time. But the right brand, with the right technology &mdash; there is a craft element to it that could work.&rdquo;</blockquote>
+            <cite>Brian Marks, Chairman &mdash; Belle Isle Moonshine</cite>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHASES -->
+  <div id="phases" class="phases-section">
+    <div class="section">
+      <p class="section-eyebrow">Strategy</p>
+      <h2 class="section-title">Three phases.<br><em>One exit.</em></h2>
+      <p class="section-body">A blue ocean approach: start with high-margin science, move to mass-adoption, build toward acquisition.</p>
+
+      <div class="phases-grid">
+        <div class="phase-card">
+          <p class="phase-num">Phase 01 &mdash; Motorsports</p>
+          <h3>High Margin, High Performance</h3>
+          <p>Applied R&amp;D for fast-aging. Build proprietary process, validate quality through blind tastings and analytical chemistry. Serve premium craft and limited-edition clients.</p>
+          <ul>
+            <li>Proof-of-concept tasting events</li>
+            <li>Blind taste comparisons vs. 5&ndash;7yr</li>
+            <li>Analytical chemistry validation</li>
+            <li>First B2B contracts (Belle Isle, craft distilleries)</li>
+            <li>Process patent filing</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <p class="phase-num">Phase 02 &mdash; Assembly Line</p>
+          <h3>Science-Forward, Mass Adoption</h3>
+          <p>Scale the process. Add cognitive and functional beverage enhancements. Expand to infusions. Serve the contract manufacturer market at volume.</p>
+          <ul>
+            <li>Contract manufacturer partnerships</li>
+            <li>Well/rail bourbon program at scale</li>
+            <li>Accelerated infusion product line</li>
+            <li>Functional additives (aldehyde reduction)</li>
+            <li>International spirits (scotch, brandy)</li>
+          </ul>
+        </div>
+
+        <div class="phase-card">
+          <p class="phase-num">Phase 03 &mdash; Exit</p>
+          <h3>Casa Migos Model</h3>
+          <p>Build a brand or technology platform worth acquiring. The natural acquirer is a contract manufacturer or major spirits group seeking differentiated aging IP.</p>
+          <ul>
+            <li>Technology licensing model</li>
+            <li>Branded Cali Shine product line</li>
+            <li>Acquisition by contract manufacturer</li>
+            <li>Partnership with major spirits group</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div id="contact">
+    <div class="cta-section">
+      <h2>Ready to taste <em>the future</em> of aging?</h2>
+      <p>
+        We&rsquo;re currently in proof-of-concept phase and working with select distillery and contract manufacturer partners. If you&rsquo;re in the spirits industry and want to be among the first to sample Cali Shine product, get in touch.
+      </p>
+      <div class="cta-btns">
+        <a href="mailto:hello@calishine.co" class="btn btn-amber">Request a Sample</a>
+        <a href="mailto:hello@calishine.co" class="btn btn-outline">Partnership Inquiry</a>
+      </div>
+      <p style="margin-top:2.5rem; font-size:0.82rem; color:var(--muted); font-style:italic;">
+        hello@calishine.co &nbsp;&middot;&nbsp; San Francisco, CA
+      </p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">Cali Shine</span>
+    <ul class="footer-links">
+      <li><a href="#how">Technology</a></li>
+      <li><a href="#market">Market</a></li>
+      <li><a href="#phases">Strategy</a></li>
+      <li><a href="mailto:hello@calishine.co">Contact</a></li>
+    </ul>
+    <span style="font-size:0.7rem; color:rgba(242,234,216,0.2); letter-spacing:0.05em;">&copy; 2025 Cali Shine &middot; San Francisco, CA</span>
+  </footer>
+
 </body>
 </html>
