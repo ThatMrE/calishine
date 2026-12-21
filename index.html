@@ -5,6 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Cali Shine &mdash; Accelerated Aging Technology for Spirits</title>
   <meta name="description" content="Cali Shine uses ultrasonic and acoustic aging technology to produce barrel-aged quality spirits in days, not years. B2B solutions for craft distilleries and contract manufacturers.">
+  <link rel="canonical" href="https://calishine.co/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Cali Shine">
+  <meta property="og:url" content="https://calishine.co/">
+  <meta property="og:title" content="Cali Shine — Accelerated Aging Technology for Spirits">
+  <meta property="og:description" content="Cali Shine uses ultrasonic and acoustic aging technology to produce barrel-aged quality spirits in days, not years. B2B solutions for craft distilleries and contract manufacturers.">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Cali Shine — Accelerated Aging Technology for Spirits">
+  <meta name="twitter:description" content="Cali Shine uses ultrasonic and acoustic aging technology to produce barrel-aged quality spirits in days, not years. B2B solutions for craft distilleries and contract manufacturers.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400;500;600&family=Space+Mono&display=swap" rel="stylesheet">
@@ -36,6 +46,33 @@
     }
 
     a { color: inherit; text-decoration: none; }
+
+    a:focus-visible,
+    .btn:focus-visible {
+      outline: 2px solid var(--amber-light);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: 0;
+      transform: translateY(-150%);
+      z-index: 200;
+      background: var(--amber-light);
+      color: var(--dark);
+      padding: 0.65rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0.75rem);
+      outline: 2px solid var(--text);
+      outline-offset: 2px;
+    }
 
     /* ── NAV ── */
     nav {
@@ -274,13 +311,16 @@
       transform: translate(-50%,-50%);
       text-align: center;
       z-index: 2;
+      background: rgba(12, 10, 6, 0.78);
+      padding: 0.4rem 0.75rem 0.45rem;
+      border-radius: 2px;
     }
 
     .barrel-label .year {
       font-family: 'Space Mono', monospace;
       font-size: 0.6rem;
       letter-spacing: 0.2em;
-      color: rgba(245,185,49,0.7);
+      color: var(--amber-pale);
       display: block;
     }
 
@@ -420,7 +460,7 @@
       font-size: 2.5rem;
       font-weight: 700;
       color: var(--amber);
-      opacity: 0.4;
+      opacity: 0.8;
       line-height: 1;
       min-width: 2.5rem;
     }
@@ -644,11 +684,10 @@
     }
 
     .phase-card li::before {
-      content: '&#x2014;';
+      content: '\2014';
       position: absolute;
       left: 0;
       color: var(--amber);
-      opacity: 0.5;
     }
 
     /* ── CTA ── */
@@ -707,10 +746,16 @@
       font-size: 0.72rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: rgba(242,234,216,0.3);
+      color: var(--muted);
       transition: color 0.2s;
     }
     .footer-links a:hover { color: var(--amber); }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
 
     /* ── RESPONSIVE ── */
     @media (max-width: 1000px) {
@@ -730,13 +775,35 @@
       footer { flex-direction: column; align-items: flex-start; }
       .stats-inner { grid-template-columns: 1fr 1fr; padding: 2rem 1.25rem; }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+
+      .barrel-glow,
+      .wave {
+        animation: none;
+      }
+
+      .wave { display: none; }
+
+      .btn,
+      .nav-links a,
+      .use-card,
+      .footer-links a {
+        transition: none;
+      }
+
+      .btn-amber:hover { transform: none; }
+    }
   </style>
 </head>
 <body>
 
+  <a class="skip-link" href="#main">Skip to content</a>
+
   <!-- NAV -->
-  <nav>
-    <span class="nav-logo">Cali <span>Shine</span></span>
+  <nav aria-label="Primary">
+    <a href="#main" class="nav-logo">Cali <span>Shine</span></a>
     <ul class="nav-links">
       <li><a href="#how">How It Works</a></li>
       <li><a href="#market">Market</a></li>
@@ -744,6 +811,8 @@
       <li><a href="#contact" class="nav-cta">Get In Touch</a></li>
     </ul>
   </nav>
+
+  <main id="main">
 
   <!-- HERO -->
   <div style="background:var(--dark); position:relative; z-index:1;">
@@ -847,13 +916,13 @@
         </div>
 
         <div class="science-box">
-          <h4>Cali Shine vs. Traditional Aging</h4>
-          <table class="comparison-table">
+          <h4 id="comparison-heading">Cali Shine vs. Traditional Aging</h4>
+          <table class="comparison-table" aria-labelledby="comparison-heading">
             <thead>
               <tr>
-                <th>Factor</th>
-                <th>Traditional</th>
-                <th>Cali Shine</th>
+                <th scope="col">Factor</th>
+                <th scope="col">Traditional</th>
+                <th scope="col">Cali Shine</th>
               </tr>
             </thead>
             <tbody>
@@ -905,42 +974,42 @@
 
       <div class="use-cases-grid">
         <div class="use-card">
-          <div class="use-card-icon">&#127822;</div>
+          <div class="use-card-icon" aria-hidden="true">&#127822;</div>
           <h3>Contract Manufacturers</h3>
           <p>Ultrapure and other contract manufacturers source aged bourbon for their clients. Cali Shine offers a faster, cheaper alternative to buying barrels on the open market. White-label aged product on demand.</p>
           <span class="use-card-tag">Primary Market</span>
         </div>
 
         <div class="use-card">
-          <div class="use-card-icon">&#127807;</div>
+          <div class="use-card-icon" aria-hidden="true">&#127807;</div>
           <h3>Craft Distilleries</h3>
           <p>Distilleries like Belle Isle sit on capacity but can&rsquo;t make aged bourbon that hits well/rail pricing. Cali Shine makes it possible to produce a $18 1L comparable to Evan Williams Black at real margins.</p>
           <span class="use-card-tag">B2B Direct</span>
         </div>
 
         <div class="use-card">
-          <div class="use-card-icon">&#127867;</div>
+          <div class="use-card-icon" aria-hidden="true">&#127867;</div>
           <h3>Well &amp; Rail Programs</h3>
           <p>Restaurants and bars need quality well alcohol at economics that protect margins. An accelerated-aged bourbon or rum that tastes good at $8&ndash;10 retail is the product every venue buyer wants.</p>
           <span class="use-card-tag">Volume Play</span>
         </div>
 
         <div class="use-card">
-          <div class="use-card-icon">&#127774;</div>
+          <div class="use-card-icon" aria-hidden="true">&#127774;</div>
           <h3>Tequila &amp; Mezcal Brands</h3>
           <p>A&ntilde;ejo and extra a&ntilde;ejo tequila requires 1&ndash;3 years of barrel aging. With tequila still in growth while the market consolidates, fast-aged product at the right price point is a real differentiator.</p>
           <span class="use-card-tag">Emerging Category</span>
         </div>
 
         <div class="use-card">
-          <div class="use-card-icon">&#9881;</div>
+          <div class="use-card-icon" aria-hidden="true">&#9881;</div>
           <h3>Botanical &amp; Infused Spirits</h3>
           <p>Beyond aging: ultrasonic cavitation dramatically accelerates botanical extraction and infusion. Gin baskets, honey habanero infusions, and cold brew spirits that would take days can process in hours.</p>
           <span class="use-card-tag">Infusion Accelerant</span>
         </div>
 
         <div class="use-card">
-          <div class="use-card-icon">&#127882;</div>
+          <div class="use-card-icon" aria-hidden="true">&#127882;</div>
           <h3>Limited &amp; Artist Series</h3>
           <p>Artist and collector-edition runs demand unique aged profiles on short timelines. Cali Shine enables distilleries to produce limited series with genuine complexity without acquiring barrels a decade in advance.</p>
           <span class="use-card-tag">Premium Tier</span>
@@ -1051,10 +1120,12 @@
         <a href="mailto:hello@calishine.co" class="btn btn-outline">Partnership Inquiry</a>
       </div>
       <p style="margin-top:2.5rem; font-size:0.82rem; color:var(--muted); font-style:italic;">
-        hello@calishine.co &nbsp;&middot;&nbsp; San Francisco, CA
+        <a href="mailto:hello@calishine.co">hello@calishine.co</a> &nbsp;&middot;&nbsp; San Francisco, CA
       </p>
     </div>
   </div>
+
+  </main>
 
   <!-- FOOTER -->
   <footer>
@@ -1065,7 +1136,7 @@
       <li><a href="#phases">Strategy</a></li>
       <li><a href="mailto:hello@calishine.co">Contact</a></li>
     </ul>
-    <span style="font-size:0.7rem; color:rgba(242,234,216,0.2); letter-spacing:0.05em;">&copy; 2025 Cali Shine &middot; San Francisco, CA</span>
+    <span class="footer-copy">&copy; 2026 Cali Shine &middot; San Francisco, CA</span>
   </footer>
 
 </body>
